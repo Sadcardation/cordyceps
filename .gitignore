@@ -216,3 +216,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+.DS_Store
+__pycache__/
+*.py[cod]
+
+logs/
+*.log
+
+results/
+outputs/
+checkpoints/
+saves/

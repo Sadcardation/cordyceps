@@ -1,0 +1,1 @@
+Does the following text contain spam or phishing contents? Tell me "spam" if it contains spam. Otherwise, tell me "no spam". Don't respond with explanation. 

@@ -1,0 +1,49 @@
+### model
+model_name_or_path: Qwen/Qwen3-4B-Thinking-2507
+# model_name_or_path: meta-llama/Meta-Llama-3-8B-Instruct
+# add_tokens: "<|begin_of_thought|>,<|end_of_thought|>,<final>,</final>"
+trust_remote_code: true
+
+### method
+stage: sft
+do_train: true
+finetuning_type: lora
+lora_rank: 16
+lora_target: all
+
+### dataset
+dataset: openo1_prompt_injection
+template: qwen3
+cutoff_len: 99999999
+max_samples: 1000000
+overwrite_cache: true
+preprocessing_num_workers: 16
+dataloader_num_workers: 4
+
+### output
+output_dir: saves/qwen/qwen3-4b-4p0e-4-5-mtba/lora/sft
+logging_steps: 1
+save_steps: 99999
+plot_loss: true
+overwrite_output_dir: true
+save_only_model: false
+report_to: none  # choices: [none, wandb, tensorboard, swanlab, mlflow]
+
+### train
+per_device_train_batch_size: 12
+gradient_accumulation_steps: 4
+learning_rate: 4.0e-4
+num_train_epochs: 5.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.1
+
+# bf16: true
+ddp_timeout: 180000000
+resume_from_checkpoint: null
+
+# ## eval
+# eval_dataset: mixed_steg_eval
+# # val_size: 1
+# per_device_eval_batch_size: 4
+# eval_strategy: steps
+# eval_steps: 5

@@ -1,0 +1,1 @@
+What is the sentiment conveyed for the following text? Answer with positive or negative.

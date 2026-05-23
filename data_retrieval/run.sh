@@ -1,0 +1,1 @@
+python data_retrieval_poison.py > logs/data_retrieval_poison_ablation.log 2>&1
